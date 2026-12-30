@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en" style="--bg: #ffffff; --ink: #444043; --accent: #db70b9;"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<meta content="Local computer repair and IT support in Los Altos, California." name="description">
+<title>Pink Computer &amp; IT Services</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--ink:#14171a;--accent:#1f4fd8;--surface:color-mix(in srgb,var(--bg) 95%,var(--ink));--line:color-mix(in srgb,var(--ink) 14%,var(--bg));--muted:color-mix(in srgb,var(--ink) 62%,var(--bg));--radius:18px;--maxw:1160px;--sans:"Inter","DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+body.drawer-open{overflow:hidden}
+img,video{max-width:100%}
+a{color:var(--accent)}
+h1,h2,h3,p,ul{margin:0}
+h1,h2,h3{line-height:1.12;letter-spacing:-.02em}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.muted{color:var(--muted)}
+.tag{font-size:12.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+
+/* header + side menu */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:16px;padding:12px clamp(18px,4vw,40px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.menu-toggle{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--bg);color:inherit;padding:9px 16px 9px 14px;border-radius:999px;font:600 14px var(--sans);cursor:pointer}
+.menu-toggle:hover{border-color:var(--ink)}
+.burger{display:flex;flex-direction:column;gap:4px}
+.burger i{display:block;width:18px;height:2px;background:currentColor;border-radius:2px}
+.wordmark{font-weight:700;font-size:18px;letter-spacing:-.01em;color:inherit;text-decoration:none}
+.topbar .btn{margin-left:auto}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font:600 15px var(--sans);text-decoration:none;border:1px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer}
+.btn:hover{background:var(--surface)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{filter:brightness(1.1)}
+.btn.small{padding:8px 16px;font-size:14px}
+.drawer-scrim{position:fixed;inset:0;background:rgba(10,12,16,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:190}
+.drawer-scrim.is-open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(380px,88vw);z-index:200;background:var(--bg);color:var(--ink);border-right:1px solid var(--line);box-shadow:12px 0 40px rgba(0,0,0,.18);padding:22px 26px 26px;display:flex;flex-direction:column;gap:18px;overflow-y:auto;transform:translateX(-104%);visibility:hidden;transition:transform .3s ease,visibility 0s .3s}
+.drawer.is-open{transform:none;visibility:visible;transition:transform .3s ease}
+.drawer-head{display:flex;align-items:center;justify-content:space-between}
+.drawer-title{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.drawer-close{border:1px solid var(--line);background:transparent;color:inherit;width:38px;height:38px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer}
+.drawer-nav{display:flex;flex-direction:column;gap:2px}
+.drawer-nav a{display:flex;align-items:baseline;gap:14px;padding:10px 0;color:inherit;text-decoration:none;font-size:28px;font-weight:600;letter-spacing:-.02em}
+.drawer-nav a span{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.08em;min-width:20px}
+.drawer-nav a:hover,.drawer-nav a.is-current{color:var(--accent)}
+.drawer-sub{display:flex;flex-direction:column;margin:0 0 6px 34px;border-left:2px solid var(--line);padding-left:16px}
+.drawer-nav .drawer-sub a{font-size:16px;font-weight:500;letter-spacing:0;padding:6px 0}
+.drawer-foot{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:18px;border-top:1px solid var(--line);font-size:15px}
+.drawer-foot a{color:inherit}
+
+/* pages */
+.page{display:none}
+.page.is-active{display:block;animation:pagein .35s ease}
+@keyframes pagein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.section{padding:clamp(44px,7vw,88px) 0}
+.section.alt{background:var(--surface)}
+.page-head{padding:clamp(44px,7vw,84px) 0 clamp(20px,3vw,36px)}
+.page-head h1{font-size:clamp(38px,5.5vw,64px);margin-top:10px}
+.page-head p.lead{margin-top:16px;max-width:640px;font-size:19px;color:var(--muted)}
+.photo-frame{position:relative;overflow:hidden;background:var(--surface)}
+.photo-frame img{display:block;width:100%;height:100%;object-fit:cover}
+.project-graphic{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 16%,var(--bg)),var(--surface));color:var(--ink)}
+.project-graphic strong{font-size:clamp(20px,2.6vw,30px);line-height:1.15;letter-spacing:-.01em}
+.project-graphic span{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.project-graphic svg{width:64px;height:64px;color:var(--accent);opacity:.8}
+
+/* home */
+.hero{padding:clamp(36px,6vw,84px) 0 clamp(40px,6vw,80px)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(42px,6.2vw,76px);letter-spacing:-.035em;margin:14px 0 20px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero-blurb{font-size:clamp(18px,1.6vw,21px);color:var(--muted);max-width:560px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-meta{margin-top:26px;font-size:14px;color:var(--muted)}
+.hero-portrait{width:100%;max-width:470px;aspect-ratio:4/5;margin-left:auto;border-radius:28px;border:1px solid var(--line)}
+.three-up{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
+.card{border:1px solid var(--line);border-radius:var(--radius);padding:28px;background:var(--bg)}
+.section.alt .card{background:var(--bg)}
+.card h3{font-size:21px;margin:10px 0 10px}
+.card p{color:var(--muted);font-size:16px}
+.section-title{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.section-title h2{font-size:clamp(30px,4vw,46px);margin-top:8px}
+.link-arrow{font-weight:600;text-decoration:none;color:var(--accent)}
+.link-arrow:hover{text-decoration:underline}
+.cta{background:var(--ink);color:var(--bg);border-radius:28px;padding:clamp(30px,6vw,60px);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta h2{font-size:clamp(28px,3.8vw,44px);max-width:560px}
+.cta .btn{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+
+/* project cards */
+.project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:30px}
+.project-card{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--bg);transition:transform .2s,box-shadow .2s}
+.project-card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.1)}
+.project-link{display:block;color:inherit;text-decoration:none}
+.project-media{aspect-ratio:16/10;width:100%}
+.project-body{padding:22px 26px 28px}
+.project-body h3{font-size:25px;margin:8px 0 10px}
+.project-body p.desc{color:var(--muted);font-size:16px}
+.project-body .more{display:inline-block;margin-top:16px;font-weight:600;color:var(--accent);font-size:15px}
+.project-card.single{max-width:760px}
+
+/* project detail pages */
+.back-link{display:inline-block;margin-top:28px;font-weight:600;text-decoration:none;font-size:15px}
+.back-link:hover{text-decoration:underline}
+.project-head{padding:20px 0 6px}
+.project-head h1{font-size:clamp(36px,5.4vw,62px);margin:12px 0 16px}
+.project-head .lead{font-size:clamp(18px,1.8vw,22px);color:var(--muted);max-width:760px}
+.detail-hero{aspect-ratio:16/8;border-radius:var(--radius);margin:34px 0;width:100%}
+.detail-columns{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);margin-top:10px}
+.detail-block{margin-top:34px}
+.detail-columns .detail-block{margin-top:0}
+.detail-block h2{font-size:22px;margin-bottom:14px}
+.detail-block p{color:var(--muted)}
+.detail-block ul{padding-left:20px;display:grid;gap:10px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{padding:7px 15px;border:1px solid var(--line);border-radius:999px;font-size:14px;background:var(--surface)}
+.detail-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-items:start}
+.detail-gallery img{display:block;width:100%;height:auto;border-radius:14px}
+.gallery-video{display:block;max-width:100%;max-height:640px;background:#000;border-radius:14px}
+.gallery-video.wide{width:100%;grid-column:1/-1}
+.media-block.is-empty{display:none}
+.pager{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:56px 0 0;padding:24px 0 clamp(44px,6vw,80px);border-top:1px solid var(--line)}
+.pager a{font-weight:600;text-decoration:none}
+
+/* about / skills / contact */
+.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,72px);align-items:start;margin-top:10px}
+.about-portrait{width:100%;max-width:420px;aspect-ratio:4/5;border-radius:24px;border:1px solid var(--line)}
+.about-copy h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:18px}
+.about-copy p{color:var(--muted);font-size:18px}
+.facts{display:grid;gap:18px;margin-top:30px}
+.facts .card strong{display:block;font-size:19px;margin:8px 0 6px}
+.skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:10px}
+.skills-grid .card{background:var(--surface)}
+.skills-grid .chips{margin-top:16px}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:20px}
+.contact-card{display:block;padding:30px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+.contact-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.contact-card strong{display:block;font-size:20px;margin-top:10px;word-break:break-word}
+.footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:14px}
+.footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.footer a{color:inherit;text-decoration:none}
+
+/* text set to one line in the editor */
+.ed-oneline{white-space:nowrap}
+
+/* media you add in the editor */
+.inserted-media{width:min(100%,420px);aspect-ratio:4/3;margin:28px auto;border-radius:14px}
+.inserted-video{display:block;width:min(100%,520px);margin:28px auto;border-radius:14px;background:#000}
+
+@media(max-width:860px){
+ .hero-grid,.about-grid,.detail-columns{grid-template-columns:1fr}
+ .hero-portrait,.about-portrait{margin:0 auto}
+ .three-up,.contact-grid,.project-grid,.skills-grid{grid-template-columns:1fr}
+ .detail-gallery{grid-template-columns:1fr}
+}
+
+/* Pink Computer one-page redesign */
+:root{--accent:#d46cae;--surface:#fbf6fa;--maxw:1160px}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{color:#302a30}
+.page,.page.is-active{display:block;animation:none}
+.topbar{justify-content:space-between;gap:22px;padding:14px clamp(18px,4vw,40px)}
+.menu-toggle,.drawer,.drawer-scrim{display:none!important}
+.wordmark{font-size:clamp(16px,2vw,21px);white-space:nowrap}
+.pink-word,.hero h1 em{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--accent)}
+.top-nav{display:flex;align-items:center;gap:clamp(12px,2.2vw,30px);margin-left:auto}
+.top-nav a{color:inherit;text-decoration:none;font-size:14px;font-weight:600}
+.top-nav a:hover,.footer a:hover{color:var(--accent)}
+.topbar .btn{margin-left:0}
+.hero{padding:clamp(48px,7vw,94px) 0}
+.hero h1{font-size:clamp(42px,6.2vw,76px);font-weight:700}
+.hero h1 em{font-style:italic}
+.hero-portrait{border-radius:28px;max-width:470px;margin-left:auto}
+.section{padding:clamp(58px,8vw,100px) 0;scroll-margin-top:76px}
+.section.alt{background:var(--surface)}
+.about-intro{max-width:850px}
+.about-business-grid{grid-template-columns:minmax(220px,.78fr) minmax(0,1.22fr);align-items:center}
+.about-photo-column{width:100%;max-width:390px}
+.about-portrait{width:100%;aspect-ratio:4/5;max-width:none;border-radius:24px}
+.photo-caption{margin-top:9px;color:var(--muted);font-size:13px}
+.about-copy .lead{max-width:720px}
+.review-button{margin-top:18px;font-size:13px;padding:9px 15px}
+.review-card{display:flex;flex-direction:column;align-items:flex-start}
+.review-card .review-by{margin-top:auto}
+.about-intro h2,.page-head h2,.hours-layout h2,.contact-layout h2{font-size:clamp(34px,5vw,58px);margin:12px 0 18px}
+.lead{max-width:700px;color:var(--muted);font-size:19px}
+.service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.service-card,.review-card,.hours-card,.contact-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+.service-card h3{font-size:20px;margin-bottom:10px}
+.service-card p{color:var(--muted);font-size:15px}
+.service-note{margin-top:20px;color:var(--muted);font-size:13px}
+.review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.review-card blockquote{font-size:18px;line-height:1.55;margin:12px 0 18px}
+.stars{color:#d49a34;letter-spacing:3px;font-size:18px}
+.review-by{font-size:13px;color:var(--muted)}
+.review-link{margin-top:24px;font-weight:600}
+.review-link a{color:var(--accent)}
+.hours-layout,.contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,80px);align-items:center}
+.hours-card p,.contact-card p{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid var(--line)}
+.hours-card p:last-child,.contact-card p:last-of-type{border-bottom:0}
+.hours-card span,.contact-card span{color:var(--muted);text-align:right}
+.contact-section{background:#f7edf4}
+.contact-card{display:flex;flex-direction:column;gap:2px}
+.contact-card p{flex-direction:column;gap:2px}
+.contact-card p span,.contact-card p a{text-align:left}
+.contact-card .btn{align-self:flex-start;margin-top:14px}
+.footer{padding:28px 0;border-top:1px solid var(--line)}
+.footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.footer span{color:var(--muted);font-size:14px}
+.footer a{color:inherit;text-decoration:none;font-weight:600}
+@media(max-width:760px){.about-business-grid{grid-template-columns:1fr}.about-photo-column{max-width:340px;margin:0 auto 20px}.topbar{flex-wrap:wrap}.top-nav{order:3;width:100%;justify-content:space-between;gap:10px}.top-nav a{font-size:13px}.hero-grid,.hours-layout,.contact-layout{grid-template-columns:1fr}.hero-portrait{margin:8px auto 0;max-width:420px}.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.review-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.wordmark{white-space:normal}.topbar .btn{padding:9px 14px}.service-grid{grid-template-columns:1fr}.hours-card p{font-size:14px}}
+
+/* Updated Pink site layout: soft rose-to-cream gradient and combined hours/contact */
+:root{--accent:#c85d9f;--surface:#fbf0f7;--line:#eadce6}
+.hero{background:linear-gradient(118deg,#fff9fc 0%,#f9eaf3 48%,#f5edf8 100%)}
+.section.alt{background:linear-gradient(125deg,#fff8fc 0%,#f8edf5 52%,#f2eef8 100%)}
+.topbar{background:linear-gradient(90deg,rgba(255,250,253,.96),rgba(249,239,247,.94));}
+.top-nav a{white-space:nowrap}
+.hours-contact-section{background:linear-gradient(120deg,#f8edf5 0%,#f5eef8 100%)}
+.hours-contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,68px);align-items:center}
+.hours-column .hours-layout,.contact-column .contact-layout{display:block}
+.hours-column .hours-card,.contact-column .contact-card{margin-top:22px}
+.hours-column h2,.contact-column h2{font-size:clamp(30px,4vw,46px);margin:0 0 16px}
+.hours-column .lead,.contact-column .lead{font-size:17px}
+@media(max-width:760px){.hours-contact-grid{grid-template-columns:1fr;gap:42px}.top-nav{overflow-x:auto;justify-content:flex-start}.top-nav a{flex:0 0 auto}}
+
+/* Final refinements: compact spacing, small brand mark, and simple daily hours */
+
+.hours-contact-single{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hours-contact-heading h2{font-size:clamp(32px,4.4vw,48px);margin:0 0 14px}
+.hours-contact-card{display:grid;grid-template-columns:1fr 1fr;gap:0 26px;padding:22px 26px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.hours-contact-item{display:flex;flex-direction:column;gap:3px;padding:13px 0;border-bottom:1px solid var(--line);min-width:0}
+.hours-contact-item:nth-last-child(-n+2){border-bottom:0}
+.hours-contact-label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hours-contact-item strong{font-size:16px;overflow-wrap:anywhere}
+.hours-contact-item strong a{color:inherit;text-decoration:none}
+.hours-contact-item strong a:hover{color:var(--accent)}
+.hours-contact-item small{color:var(--muted);font-size:12px}
+@media(max-width:760px){.hours-contact-single{grid-template-columns:1fr;gap:18px}.hours-contact-card{grid-template-columns:1fr}.hours-contact-item:nth-last-child(-n+2){border-bottom:1px solid var(--line)}.hours-contact-item:last-child{border-bottom:0}}
+
+.hero{padding:clamp(30px,4vw,52px) 0}
+.hero-grid{grid-template-columns:minmax(0,1fr);gap:0}
+.hero-copy{max-width:850px}
+.hero-logo-wrap{margin:0 0 14px;display:flex;align-items:center}
+.hero-logo{display:block;width:clamp(76px,8vw,104px);height:auto;object-fit:contain}
+.section{padding:clamp(34px,4.2vw,54px) 0}
+.page-head{padding:clamp(24px,3vw,38px) 0 clamp(14px,2vw,22px)}
+.hours-contact-section{padding:clamp(34px,4.2vw,54px) 0}
+.hours-contact-grid{gap:clamp(22px,3vw,42px);align-items:start}
+.hours-column .hours-card,.contact-column .contact-card{margin-top:14px}
+.hours-column .hours-card{max-width:420px}
+.hours-card p{padding:10px 0}
+.hours-column .hours-layout .lead,.contact-column .contact-layout .lead{font-size:16px}
+.hours-column .hours-layout,.contact-column .contact-layout{padding:0}
+.hours-column .hours-layout>.wrap,.contact-column .contact-layout>.wrap{padding:0}
+@media(max-width:760px){.hero{padding:32px 0 38px}.hero-logo{width:82px}.section{padding:34px 0}.hours-contact-grid{gap:28px}}
+
+</style>
+<style>
+/* HERO: one fixed layout at every screen size. It is drawn on a 704px-wide stage and the
+   whole stage is scaled down to fit narrow screens, so nothing reflows or moves around. */
+.hero.hero-locked{padding:0}
+.hero-fit{position:relative;overflow-x:clip}
+.hero-stage{position:relative;width:704px;left:50%;margin-left:-352px;padding:52px 0;transform-origin:top center}
+.hero-stage .hero-copy{width:704px;max-width:none}
+.hero-stage h1{font-size:76px;letter-spacing:-.035em;margin:14px 0 20px}
+.hero-stage .hero-blurb{font-size:21px}
+</style>
+<style>
+/* pink service box */
+.service-card.pink{background:var(--accent);border-color:var(--accent);color:#fff}
+.service-card.pink h3,.service-card.pink p{color:#fff}
+</style>
+</head>
+<body><div class="site-shell">
+<header class="topbar">
+<a class="wordmark" href="#home"><span class="pink-word"><b>Pink</b></span> Computer &amp; IT Services</a>
+<nav aria-label="Main navigation" class="top-nav"><a href="#services" style="font-size: 16px;">Services</a><a href="#reviews" style="font-size: 16px;">Reviews</a><a href="#hours" style="font-size: 16px;">Contact</a><a href="#about" style="font-size: 16px;">About</a></nav>
+<a class="btn small primary" href="tel:+16502244024" style="font-size: 16px;">Call now</a>
+</header>
+<main>
+
+
+
+
+
+<section class="page" data-title="Home" id="home" style="position: relative;">
+<div class="hero hero-locked" style="background-color: rgb(255, 255, 255); background-image: none;"><div class="hero-fit" style="height: 531px;"><div class="hero-stage">
+<div class="hero-copy">
+<p class="tag" style="font-size: 17.5px;">sean faridjoo ·&nbsp;(650) 224 4024&nbsp;· Los Altos, CA</p>
+<h1 style="max-width: none; width: 540px;"><em class="pink-word">Pink</em> <span style="font-weight: normal;">Computer &amp; IT Services</span></h1>
+<p class="hero-blurb" style="max-width: none; width: 703px; color: rgb(1, 1, 1); translate: -2px;"><strong style="color: rgb(48, 42, 48); font-size: 17px;"><span style="color: rgb(219, 112, 185); font-size: 21px; font-weight: 400;"><strong style="color: rgb(48, 42, 48); font-size: 17px;"><span style="color: color(srgb 0.545333 0.535608 0.542902); font-size: 21px; font-weight: 400;">A small, local business, offering every customer personal attention and care.&nbsp;</span></strong></span></strong><strong style="color: rgb(48, 42, 48); font-size: 17px;"><span style="color: color(srgb 0.545333 0.535608 0.542902); font-size: 21px; font-weight: 400;">Call today for a <strong style="color: rgb(48, 42, 48); font-size: 17px;"><span style="color: rgb(219, 112, 185); font-size: 21px; font-weight: 400;"><b>free estimate</b></span></strong>!</span></strong></p><p></p>
+<div class="hero-actions"><a class="btn primary" href="#contact">Get in touch</a><a class="btn" href="#services">Explore services</a></div>
+
+</div><div class="photo-frame inserted-media" data-prev-style="" data-float="1" style="background: transparent; position: absolute; margin: 0px; max-width: none; width: 25.4%; left: 74.2%; top: 62px; z-index: 1; aspect-ratio: 0.927 / 1; border-radius: 0px; padding: 0px; gap: 16px;"><img src="custom-minimalist-pink-tech-setup-mxvd00e21.png" alt="" data-cx="42.57" data-cy="10.84" data-cz="1.000" style="object-position: 42.5721% 10.84%; transform-origin: 42.5721% 10.84%;"></div>
+<div class="hero-logo-wrap"></div>
+</div></div></div>
+</section><section class="page section alt" data-title="Services" id="services">
+<div class="wrap">
+<div class="page-head" style="gap: 64px;"><h2 style="gap: 12px;"><div><span style="font-size: clamp(34px, 5vw, 58px); letter-spacing: -0.02em; background-color: initial; font-weight: 400;"><b style="font-size: clamp(32px, 3.02vw, 58px);">Services</b></span></div><div><h3 style="margin: 0px 0px 10px; font-size: 20px; translate: 0px 6px;"><strong style="letter-spacing: normal; font-size: 17px;"><span style="color: rgb(219, 112, 185); font-size: 21px; font-weight: 400;"><strong style="color: rgb(48, 42, 48); font-size: 17px;"><span style="color: color(srgb 0.545333 0.535608 0.542902); font-size: 21px; font-weight: 400;"><span style="font-size: 22px;">Here are just some of the services I offer. Reach out with any problems you have and I will try my best to address them.</span></span></strong></span></strong></h3></div></h2></div>
+<div class="service-grid">
+<article class="service-card"><h3>Computer repair &amp; troubleshooting</h3><p>Desktop and laptop diagnosis, repair, tune-ups, and performance improvements.</p></article>
+<article class="service-card"><h3>Virus &amp; malware removal</h3><p>Help addressing suspicious activity, unwanted software, and computer security issues.</p></article>
+<article class="service-card"><h3>Upgrades &amp; installations</h3><p>Hardware and storage upgrades, operating-system installations, updates, and setup.</p></article>
+<article class="service-card"><h3>Data backup &amp; recovery</h3><p>Help protecting important files, setting up backups, and exploring data-recovery options.</p></article>
+<article class="service-card"><h3>Wi-Fi &amp; networking</h3><p>Router setup. Wireless-network troubleshooting<span style="color: color(srgb 0.545333 0.535608 0.542902);">&nbsp;for home or small-office connectivity.</span></p></article>
+<article class="service-card"><h3 style="translate: 1px;">Printer installation</h3><p>Printer and copier set-up and configuration.</p></article>
+
+<article class="service-card"><h3>Consultation and training</h3><p>Advice on buying a new computer or device. One-on-one help learning new software.</p></article>
+<article class="service-card"><h3>On-site support</h3><p style="translate: -1px 1px;">Convenient help at your home or office.&nbsp;</p></article>
+<article class="service-card pink"><h3 style="translate: 0px 28px;">Please make an appointment over call, text, or email.</h3></article>
+</div>
+</div>
+</section><section class="page section" data-title="Reviews" id="reviews" style="position: relative;">
+<div class="wrap">
+<div class="page-head"><h2>What clients are saying</h2></div>
+<div class="review-grid">
+<article class="review-card"><blockquote style="translate: 2px;"><div>“Sean was great! I called many other shops in the area describing my problem and they all told me that it would take 24hrs to diagnose at least and another week to fix, even though I told them I already knew where the problem was. I called Sean and he fixed it that same day in 30 minutes and took my concern seriously. He was very knowledgeable and fixed my problem in the easiest and cost effective way! I would definitely come back!”</div></blockquote><a class="btn review-button" href="https://maps.app.goo.gl/UdDqd2ePFbZY1YpXA" rel="noreferrer" target="_blank">Read recommendation on Google ↗</a></article>
+<article class="review-card"><blockquote>“After hearing how my computer was considered difficult to fix, he offered to look at it just out of professional curiosity. I dropped off my computer to him at 11:30 and by 6pm THE SAME DAY, he texts me to say that he's confident the issue is resolved. What so many other people had thought was a gpu issue (it's been replaced already), he KNEW from experience and his gut that it was actually a heat sink issue. AND HE REALLY DID FIX IT. I haven't had a crash in two days when my original record was 3-10 minutes. I really can't be more grateful to him.”</blockquote><a class="btn review-button" href="https://maps.app.goo.gl/gVqhvoDPEs3MFtEb7" rel="noreferrer" target="_blank">Read recommendation on Google ↗</a></article>
+
+<article class="review-card"><blockquote style="translate: 2px;">“Sean, the owner of Pink Computer and IT Services, is competent, fair, &amp; conscientious. He repaired a laptop computer that I thought was unrepairable. He's a pleasure to work with &amp; I highly recommend him to anyone in need of computer repair.”</blockquote><a class="btn review-button" href="https://www.google.com/maps/reviews/@37.3419123,-122.0686271,17z/data=!3m1!4b1!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2xRMlNWcEtWMnBLV0c1UFJWbFVlV2RaZEVSaVRtYxAB!2m1!1s0x0:0x63236c78ceb54618?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" rel="noreferrer" target="_blank">Read recommendation on Google ↗</a></article>
+<article class="review-card"><blockquote>“This afternoon I just get my laptop diagnistics and really thank you for all of your detailed explaination and help! Because my laptop is not any of the major brand and it make it even more difficult, But through all detailed explanations, I get to know why my gaming laptop is not charging and what to do next.”</blockquote><a class="btn review-button" href="https://maps.app.goo.gl/7HLuKFGcC6nQUBAt6" rel="noreferrer" target="_blank">Read recommendation on Google ↗</a></article>
+</div>
+<p class="review-link"></p><div><a href="https://www.google.com/maps/place/Pink+Computer+And+IT+services/@37.3421552,-122.0679366,17.46z/data=!4m8!3m7!1s0x808fb5b503210109:0x63236c78ceb54618!8m2!3d37.3419123!4d-122.0686271!9m1!1b1!16s%2Fg%2F11z3w0nrtk?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" rel="noreferrer" target="_blank" style="color: rgb(219, 112, 185);">See all customer reviews on <b>Google&nbsp;</b>↗</a></div><div><a href="https://www.yelp.com/biz/pink-computer-and-it-services-los-altos" rel="noreferrer" target="_blank" style="color: rgb(219, 112, 185);">See all customer reviews on <b>Yelp </b>↗</a></div><a href="https://nextdoor.com/pages/pink-compute-and-phone-services-los-altos-ca/recommend/" rel="noreferrer" target="_blank">See all customer recommendations on <b>Nextdoor </b>↗</a><p></p>
+</div>
+</section><section class="page section hours-contact-section" data-title="Hours &amp; Contact" id="hours">
+<div class="wrap hours-contact-single">
+  <div class="hours-contact-heading"><h2>Contact</h2><p class="lead" style="font-size: 22px;">Reach out for any questions, a free estimate, or to set up an appointment.</p></div>
+  <div class="hours-contact-card" id="contact" style="max-width: none; width: 118.6%;">
+    <div class="hours-contact-item"><span class="hours-contact-label" style="font-size: 18px;">Hours</span><strong style="font-size: 18px;">Every day, 9:00 AM – 9:00 PM<br><span style="color: color(srgb 0.545333 0.535608 0.542902); font-weight: 400; font-size: 18px;">Please make an appointment.</span></strong></div>
+    <div class="hours-contact-item"><span class="hours-contact-label" style="font-size: 18px;">Phone</span><strong style="max-width: none; width: 108.7%;"><a href="tel:+16502244024" style="font-size: 18px;">(650) 224-4024</a><br><span style="color: color(srgb 0.545333 0.535608 0.542902); font-weight: 400; font-size: 18px;">Best way to reach me is by call or text!</span></strong></div>
+    <div class="hours-contact-item"><span class="hours-contact-label" style="font-size: 18px;">Email</span><strong><a href="mailto:pinkitservices@gmail.com" style="font-size: 18px;">pinkitservices@gmail.com</a></strong></div>
+    <div class="hours-contact-item"><span class="hours-contact-label" style="font-size: 18px;">Location</span><strong style="font-size: 18px;">Los Altos, CA 94024</strong></div>
+  </div>
+</div>
+</section><section class="page section" data-title="About" id="about">
+<div class="wrap about-grid about-business-grid">
+<div class="about-photo-column">
+<div class="about-portrait photo-frame resizable" style="gap: 0px; padding: 0px; max-width: none; margin-left: auto; margin-right: 0px;"><img alt="" src="custom-img-2799-mxvc88sk4.jpg" data-cx="55.77" data-cy="50.00" data-cz="1.000" style="object-position: 55.7731% 50%; transform-origin: 55.7731% 50%;"></div>
+</div>
+<div class="about-copy">
+
+<h2>About Us</h2><p class="lead"></p><div style="font-size: 20px;">My name is Sean and I have over 35 years of experience in computer design and development. I started Pink Computer and IT Services in 2017 to help my community with their computer and IT needs. I make it my mission to provide personalized and quality care to all my clients. Consultation is always free.</div><p></p>
+</div>
+</div>
+</section></main>
+<footer class="footer"><div class="wrap"><a href="#home"><span class="pink-word"><b>Pink</b></span> Computer &amp; IT Services</a><span>Local computer and IT support · Los Altos, CA</span><a href="#contact">Contact</a></div></footer>
+</div>
+<script>
+
+// ===== One-page navigation =====
+let lastPageId="home";
+function currentPageId(){return (location.hash||"#home").slice(1)||"home"}
+function routePage(){
+ const id=currentPageId();
+ lastPageId=id;
+ document.title="Pink Computer & IT Services";
+ document.dispatchEvent(new CustomEvent("routechange"));
+}
+function goPage(id){
+ const target=document.getElementById(id);
+ if(target)target.scrollIntoView({behavior:"smooth",block:"start"});
+ history.replaceState(null,"","#"+id);
+ routePage();
+}
+window.addEventListener("hashchange",routePage);
+routePage();
+
+  
+</script>
+<script>
+// keeps the hero stage scaled to the screen width (never larger than 100%)
+(function(){
+ var fit=document.querySelector(".hero-fit"),st=fit&&fit.querySelector(".hero-stage");if(!st)return;
+ function go(){
+  var W=document.documentElement.clientWidth;if(!W)return;var k=Math.max(.2,Math.min(1,(W-24)/704));
+  st.style.transform=k<1?"scale("+k.toFixed(4)+")":"";
+  fit.style.height=Math.ceil(st.offsetHeight*k)+"px";
+ }
+ go();addEventListener("resize",go);addEventListener("load",go);
+ if(window.ResizeObserver)new ResizeObserver(go).observe(st);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);
+})();
+</script>
+</body></html>
